@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivoire: #fbf5ea;
+  --color-papier: #fffcf5;
+  --color-rose: #f3d9d4;
+  --color-poudre: #e3b5b0;
+  --color-froid: #e4dcdd;
+  --color-rouge: #b81f33;
+  --color-bordeaux: #6d1226;
+  --color-nuit: #3b0a17;
+  --color-encre: #3a1820;
+
+  --font-titre: var(--police-titre), Georgia, serif;
+  --font-texte: var(--police-texte), Georgia, serif;
+  --font-main: var(--police-main), "Segoe Script", cursive;
+}
+
+@layer base {
+  html {
+    background: var(--color-ivoire);
+    -webkit-text-size-adjust: 100%;
+  }
+  html.verrouille {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-texte);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--color-encre);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-titre);
+    font-weight: 400;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-rouge);
+    outline-offset: 3px;
+  }
+  .fond-nuit :focus-visible {
+    outline-color: var(--color-poudre);
+  }
+  h2:focus {
+    outline: none;
+  }
+}
+
+/* Chaque chapitre porte sa couleur ; --fond sert aussi au bord déchiré. */
+.fond-ivoire { --fond: var(--color-ivoire); --trait: var(--color-rouge); --titre: var(--color-bordeaux); }
+.fond-rose { --fond: var(--color-rose); --trait: var(--color-rouge); --titre: var(--color-bordeaux); }
+.fond-froid { --fond: var(--color-froid); --trait: #8d4a58; --titre: #57202e; }
+.fond-nuit { --fond: var(--color-nuit); --trait: #dd6a72; --titre: var(--color-rose); color: #f6e6e0; }
+[class*="fond-"] { background: var(--fond); }
+
+/* Bouton principal et secondaire */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.6rem;
+  border-radius: 999px;
+  background: var(--color-rouge);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.bouton:hover { background: #9c1629; }
+.bouton:active { transform: scale(0.97); }
+.bouton-discret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Papier à lettres : les lignes tombent sous chaque ligne de texte. */
+.papier-ligne {
+  --ligne: 2.1rem;
+  line-height: var(--ligne);
+  background-color: var(--color-papier);
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(var(--ligne) - 1px),
+    #ecd9d2 calc(var(--ligne) - 1px) var(--ligne)
+  );
+  background-origin: content-box;
+  background-clip: border-box;
+  background-attachment: local;
+}
+.ombre-papier { box-shadow: 0 1px 2px #3b0a1726, 0 14px 30px -14px #3b0a1759; }
+
+.scotch {
+  position: absolute;
+  width: 5.5rem;
+  height: 1.6rem;
+  background: #e3b5b0b8;
+  clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
+}
+
+dialog::backdrop { background: #2a0610e6; }
+
+@keyframes petale {
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  to { transform: translate3d(var(--derive), 108vh, 0) rotate(var(--tour)); opacity: 0; }
+}
+.petale { animation: petale var(--duree) var(--delai) ease-in both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+  .petale { display: none; }
+}

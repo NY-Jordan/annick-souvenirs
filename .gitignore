@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.vercel
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Fichiers bruts du téléphone : jamais envoyés en ligne
+/medias-bruts/**
+!/medias-bruts/**/
+!/medias-bruts/**/.gitkeep
+
+# Carte imprimable générée (contient l'URL)
+/carte
